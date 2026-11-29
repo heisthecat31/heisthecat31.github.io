@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VRML tag lookup · he_is_the_cat</title>
+  <meta name="description" content="Look up any VRML Echo Arena player and see which seasons earn them a VRML tag in Echo VR, rebuilt from Wayback Machine archives.">
+  <meta property="og:title" content="VRML tag lookup">
+  <meta property="og:description" content="Which VRML Echo Arena players earned a VRML tag, season by season, from archived league pages.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/125207670?v=4">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/125207670?s=64&v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="vrml.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <nav class="topnav">
+    <a href="../" class="back">← he_is_the_cat</a>
+  </nav>
+
+  <header class="v-hero">
+    <p class="eyebrow">Echo VR · VR Master League archive</p>
+    <h1>VRML tag lookup</h1>
+    <p class="lede">Every VRML Echo Arena player the Wayback Machine kept, and which seasons earn them a VRML tag in Echo VR.
+      A season's tag needs <b>1+ match</b> in Pre-Season or Season 1, and <b>10+ matches</b> in Seasons 2 to 7.</p>
+    <div class="tiles" id="tiles" role="group" aria-label="Filter by tag rating"></div>
+  </header>
+
+  <main class="v-main">
+    <div class="v-controls">
+      <input id="q" type="search" placeholder="Search a player, team or VRML ID…" aria-label="Search players" autocomplete="off">
+      <select id="season" aria-label="Season"><option value="">Any season</option></select>
+      <select id="sstatus" aria-label="Season rating">
+        <option value="">Any rating</option>
+        <option value="0">Confirmed</option><option value="1">Likely</option>
+        <option value="2">Possible</option><option value="3">Unlikely</option>
+      </select>
+      <label class="toggle"><input type="checkbox" id="pageonly"> <span>Has own archived page</span></label>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+
+    <div class="v-layout">
+      <div class="v-list">
+        <div class="v-head" id="head"></div>
+        <div id="rows" class="rows"><p class="loading">Loading players…</p></div>
+        <div class="pager">
+          <button id="prev" class="btn">‹ Prev</button>
+          <span id="pg"></span>
+          <button id="next" class="btn">Next ›</button>
+        </div>
+      </div>
+      <aside class="v-detail" id="detail" aria-live="polite">
+        <div class="placeholder">
+          <div class="ph-icon">◎</div>
+          <p>Pick a player to see their seasons, teams and the matches the archive saw them play.</p>
+        </div>
+      </aside>
+    </div>
+
+    <details class="how">
+      <summary>How the ratings work</summary>
+      <div class="how-body">
+        <p>vrmasterleague.com is offline, so this is rebuilt from what the Wayback Machine archived: player pages, team pages,
+          standings and match pages. Match pages list who actually played, but only some matches were archived, so a player's
+          archived count is a <b>minimum</b>.</p>
+        <ul class="legend">
+          <li><span class="pill s0">Confirmed</span> Their archived matches alone already reach the season's threshold.</li>
+          <li><span class="pill s1">Likely</span> On the team, and the team played enough matches that season.</li>
+          <li><span class="pill s2">Possible</span> On the roster, but the archive can't tell how much they played.</li>
+          <li><span class="pill s3">Unlikely</span> Their team played too few matches, or they sat out every archived match.</li>
+        </ul>
+        <p>A player's overall rating is their best season. Players marked <span class="roster">roster</span> have no archived page of
+          their own and were found on a team roster or match page. Tag IDs follow Echo VR's VRML season rewards.</p>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <p>Data from <a href="https://web.archive.org/web/*/vrmasterleague.com" target="_blank" rel="noopener">Wayback Machine</a> captures of vrmasterleague.com · built <span id="built"></span></p>
+    <p class="muted">Not affiliated with VR Master League, Ready At Dawn or Meta.</p>
+  </footer>
+
+  <script src="vrml.js"></script>
+</body>
+</html>

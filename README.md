@@ -14,6 +14,8 @@ I make Echo VR related stuff: mods, tools, launchers, replay tools, Lone Echo to
 - **Other**: Echoes (YouTube Music app), Aliucord plugins
 - **Forks & contributions** I've worked on
 
+There's also a **[VRML tag lookup](https://heisthecat31.github.io/vrml/)**: every VRML Echo Arena player from Wayback Machine archives, and which seasons earn them a VRML tag in Echo VR.
+
 Every project links to its source and releases. You can search, filter by category, and click any image to see it full size.
 
 ---
